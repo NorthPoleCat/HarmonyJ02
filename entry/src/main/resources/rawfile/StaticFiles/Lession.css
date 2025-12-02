@@ -41,16 +41,14 @@ p {
     font-family: "Heiti SC";
     font-weight:400;
     padding-left: .5em;
-    /*padding-right: .5em;*/
+    padding-right: .5em;
     /*margin-left: .4em;*/
 /*    font-family: "Hiragino";*/
 }
 
 .tooltip {
-    position: relative;
     display: inline-block;
     border-bottom: .075em dotted gray;
-    cursor: help;
     font-family: "Heiti SC";
 /*    font-family: "Hiragino";*/
 }
@@ -92,13 +90,6 @@ p>img {
     font-size: 1.1em;
 }
 
-/*.senAudio1 {
-    height: 1.5em;
-    margin-left: 0em;
-    margin-right: 0.3em;
-    display: inline-block;
-}*/
-
 #ch {
     color:#c0c0c0;
     font-weight:500;
@@ -135,6 +126,39 @@ p>img {
     height: 0.1em;
 }
 
+#Tip {
+    background: white;
+    padding-left: 2em;
+    padding-right: 2em;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    margin: 2em;
+    margin-bottom: 4em;
+    border-radius: .8em;
+}
+
+#TipHead {
+    background: white;
+    font-family: "Heiti SC";
+    font-size: 3.5em;
+    font-weight: 600;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 0.2em;
+    margin-bottom: 0px;
+    color: #25354A;
+}
+
+#TipBody {
+    background: white;
+    /*display: none;*/
+    margin-top: 0px;
+    color: #25354A;
+    /*border-top-style: solid;
+    border-top-width: 3px;
+    border-top-color: #c0c0c0;*/
+}
+
 .bottom_audio {
     width: 100%;
     bottom:0;
@@ -149,7 +173,7 @@ p>img {
 }
 
 .bottom_audio_child>img {
-    height: 5em;
+    height: 6em;
     margin-left:3em;
     display: inline-block;
     vertical-align: middle;

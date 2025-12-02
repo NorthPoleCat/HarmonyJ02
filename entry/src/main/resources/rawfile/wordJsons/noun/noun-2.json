@@ -458,9 +458,10 @@
 	},
 
 	"67":{
-         "character":"かぎ",
+         "character":"鍵",
          "partOfSpeech":0,
-         "translate":"钥匙"
+         "rome":"かぎ",
+         "translate":"1.钥匙。2.锁。3.关键。"
 	},
 
 	"68":{
@@ -678,5 +679,5 @@
          "partOfSpeech":0,
          "rome":"きかん",
          "translate":"时间"
-   }
+   },
 }

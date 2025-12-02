@@ -34,5 +34,6 @@ function checkImg(playing,recycle) {
 }
 
 window.onload = function() {
-    jsBridge.loadCss();
+    //    alert("test");
+    window.webkit.messageHandlers.wordcss.postMessage('');
 }

@@ -201,7 +201,7 @@
    },
 
 	"25": {
-         "character":"温かい",
+         "character":"温かい・暖かい",
          "partOfSpeech":1,
          "rome":"あたたかい",
          "translate":"暖，暖和，温暖，热情，富足，充裕。",
@@ -542,6 +542,7 @@
 	"68": {
          "character":"同じ",
          "partOfSpeech":2,
+         "isAdv":1,
          "rome":"おなじ",
          "translate":"相同，同等，同一。",
          "deformation":[]

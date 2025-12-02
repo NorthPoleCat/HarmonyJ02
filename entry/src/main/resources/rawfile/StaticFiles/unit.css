@@ -79,21 +79,9 @@ span {
 .hltooltip {
     position: relative;
     display: inline-block;
-    color:#e5aa5a;
+    color:#3399ff;
     font-weight:600;
-    /*border-bottom: .075em dotted #e5aa5a;
+    /*border-bottom: .075em dotted #3399ff;
     cursor: help;*/
-    font-family: "Heiti SC";
-}
-
-#UnitLession ruby {
-    color: red;
-    font-size: 0.7em;
-    font-family: "Heiti SC";
-}
-
-#UnitLession rt {
-    color: #25354A;
-    font-size: 1em;
     font-family: "Heiti SC";
 }

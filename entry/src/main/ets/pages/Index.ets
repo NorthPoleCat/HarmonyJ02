@@ -38,7 +38,7 @@ struct Index {
 
   build() {
     Column() {
-      Text('新版标准日本语-初级')
+      Text('新版标准日本语-中级')
         .fontSize(20)
         .fontColor(Color.White)
         .backgroundColor($r('app.color.J01_theme'))

@@ -1,16 +1,25 @@
 function grammarClick(e) {
     var grammarStr = e.getAttribute("grammar");
-    jsBridge.grammar(grammarStr);
+    var param = {
+        grammar: grammarStr,
+    }
+    window.webkit.messageHandlers.grammar.postMessage(param);
 }
 
 function wordClick(e) {
     var wordNumStr = e.getAttribute("wordNum");
-    jsBridge.word(wordNumStr);
+    var param = {
+        wordNum: wordNumStr,
+    }
+    window.webkit.messageHandlers.word.postMessage(param);
 }
 
 function sentenceClick(e) {
     var senNumStr = e.getAttribute("senNum");
-    jsBridge.sentence(senNumStr)
+    var param = {
+        senNum: senNumStr,
+    }
+    window.webkit.messageHandlers.sentence.postMessage(param);
 }
 
 function playClick(e) {
@@ -30,9 +39,7 @@ function playClick(e) {
     }
 
     setSenAudioPic('00-00');
-
-    jsBridge.audioPlay(audioNum);
-    // window.webkit.messageHandlers.audioPlay.postMessage(audioNum);
+    window.webkit.messageHandlers.audioPlay.postMessage(audioNum);
 }
 
 function sentenceAudio(e) {
@@ -41,7 +48,9 @@ function sentenceAudio(e) {
     setAudioPic('00-00');
     setSenAudioPic(audioNum);
 
-    jsBridge.sentencePlay(audioNum)
+    var param = 'sen:'+audioNum;
+
+    window.webkit.messageHandlers.senAudioPlay.postMessage(param);
 }
 
 function setAudioPic(e) {
@@ -53,7 +62,7 @@ function setAudioPic(e) {
             obj[i].children[0].src = "../img/play.png";
         }
     }
-} 
+}
 
 function setSenAudioPic(e) {
     var sen = document.getElementsByClassName('senAudio');
@@ -74,8 +83,7 @@ function resetClick(e) {
     for(var i=0 ; i<obj.length ; i++) {
         obj[i].children[0].src = "../img/play.png";
     }
-
-    jsBridge.audioReset()
+    window.webkit.messageHandlers.audioReset.postMessage("");
 }
 
 function recycleClick(e) {
@@ -86,19 +94,45 @@ function recycleClick(e) {
         for(var i=0 ; i<obj.length ; i++) {
             obj[i].children[2].src = "../img/recycle.png";
         }
-        jsBridge.audioRecycle(true)
     } else {
         for(var i=0 ; i<obj.length ; i++) {
             obj[i].children[2].src = "../img/anti-recycle.png";
         }
-        jsBridge.audioRecycle(false)
     }
+    window.webkit.messageHandlers.audioRecycle.postMessage("");
 }
 
 function fold(e) {
     var type = e.getAttribute("tabType");
+    if (type == 'TipsExtension') {
+        document.body.style.backgroundColor = '#ececec';
+    } else {
+        document.body.style.backgroundColor = 'white';
+    }
     var element = document.getElementById("tabCss");
     var target = '../StaticFiles/'+type+'.css';
     element.setAttribute("href",target);
     scrollTo(0,0);
+}
+
+function selectTipsExtension(e) {
+    document.body.style.backgroundColor = '#ececec';
+    var element = document.getElementById("tabCss");
+    var href = '../StaticFiles/TipsExtension.css';
+    element.setAttribute("href",href);
+    setTimeout(function () {
+        var target = document.getElementsByName(e)[0];
+        target.scrollIntoView();
+    }, 100);
+}
+
+function foldTip(e) {
+    // var body = e.lastElementChild;
+
+    // if (body.style.display == 'none') {
+    //     body.style.display = 'block';
+    // } else {
+    //     body.style.display = 'none';
+    // }
+
 }

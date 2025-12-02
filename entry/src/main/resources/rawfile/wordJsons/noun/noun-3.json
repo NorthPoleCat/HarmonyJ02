@@ -145,7 +145,7 @@
          "character":"晴れ",
          "partOfSpeech":0,
          "rome":"はれ",
-         "translate":"晴，晴天。"
+         "translate":"晴，晴天。",
    },
 
 	"22":{
@@ -648,5 +648,5 @@
          "partOfSpeech":0,
          "rome":"まちなみ",
          "translate":"市容"
-   }
+   },
 }
