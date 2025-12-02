@@ -1,25 +1,16 @@
 function grammarClick(e) {
     var grammarStr = e.getAttribute("grammar");
-    var param = {
-        grammar: grammarStr,
-    }
-    window.webkit.messageHandlers.grammar.postMessage(param);
+    jsBridge.grammar(grammarStr);
 }
 
 function wordClick(e) {
     var wordNumStr = e.getAttribute("wordNum");
-    var param = {
-        wordNum: wordNumStr,
-    }
-    window.webkit.messageHandlers.word.postMessage(param);
+    jsBridge.word(wordNumStr);
 }
 
 function sentenceClick(e) {
     var senNumStr = e.getAttribute("senNum");
-    var param = {
-        senNum: senNumStr,
-    }
-    window.webkit.messageHandlers.sentence.postMessage(param);
+    jsBridge.sentence(senNumStr)
 }
 
 function playClick(e) {
@@ -39,7 +30,7 @@ function playClick(e) {
     }
 
     setSenAudioPic('00-00');
-    window.webkit.messageHandlers.audioPlay.postMessage(audioNum);
+    jsBridge.audioPlay(audioNum);
 }
 
 function sentenceAudio(e) {
@@ -48,9 +39,7 @@ function sentenceAudio(e) {
     setAudioPic('00-00');
     setSenAudioPic(audioNum);
 
-    var param = 'sen:'+audioNum;
-
-    window.webkit.messageHandlers.senAudioPlay.postMessage(param);
+    jsBridge.sentencePlay(audioNum)
 }
 
 function setAudioPic(e) {
@@ -83,7 +72,7 @@ function resetClick(e) {
     for(var i=0 ; i<obj.length ; i++) {
         obj[i].children[0].src = "../img/play.png";
     }
-    window.webkit.messageHandlers.audioReset.postMessage("");
+    jsBridge.audioReset()
 }
 
 function recycleClick(e) {
@@ -94,12 +83,13 @@ function recycleClick(e) {
         for(var i=0 ; i<obj.length ; i++) {
             obj[i].children[2].src = "../img/recycle.png";
         }
+        jsBridge.audioRecycle(true)
     } else {
         for(var i=0 ; i<obj.length ; i++) {
             obj[i].children[2].src = "../img/anti-recycle.png";
         }
+        jsBridge.audioRecycle(false)
     }
-    window.webkit.messageHandlers.audioRecycle.postMessage("");
 }
 
 function fold(e) {
