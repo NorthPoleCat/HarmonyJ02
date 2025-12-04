@@ -1,7 +1,7 @@
 export class SentenceModel {
   character: string = ''
   translate: string = ''
-  Tips: string[] = []
+  Tips: (string | InvolvedGrammarModel)[] = []
   involvedGrammar: InvolvedGrammarModel[] = []
 }
 

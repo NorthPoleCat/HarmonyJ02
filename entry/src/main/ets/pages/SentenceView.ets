@@ -42,9 +42,18 @@ struct SentenceView {
           .fontColor($r('app.color.J01_theme'))
           .padding({left: 16, bottom: 8})
 
-        ForEach(this.senModel.Tips, (item: string) => {       // 组件生成函数
-          Text(item)
-            .padding({ left: 16, right: 16, bottom: 16})
+        ForEach(this.senModel.Tips, (item: string | InvolvedGrammarModel) => {       // 组件生成函数
+          if (typeof item === 'string') {
+            Text(item)
+              .padding({ left: 16, right: 16, bottom: 16})
+          } else if (item instanceof InvolvedGrammarModel) {
+            Text(item.grammarName)
+              .padding({ left: 16, right: 16, bottom: 16})
+              .fontColor(Color.Blue)
+              .onClick(() => {
+
+              })
+          }
         })
       }
 
