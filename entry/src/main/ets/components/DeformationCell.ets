@@ -11,7 +11,7 @@ export struct DeformationCell {
     Row() {
       Text(this.param[0].propertyText())
         .padding({top: 3, bottom: 3, left: 5, right: 5})
-        .backgroundColor('#e5aa5a')
+        .backgroundColor($r('app.color.J01_theme'))
         .borderRadius(5)
         .fontColor(Color.White)
         .onClick(() => {

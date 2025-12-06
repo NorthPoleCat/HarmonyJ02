@@ -12,8 +12,8 @@ h1 {
 
 h2 {
     font-size: 3em;
-    text-align: center;
-    font-family: "Heiti SC";
+/*    text-align: center;*/
+/*    font-family: "Heiti SC";*/
 /*    font-family: "Hiragino";*/
 }
 
@@ -96,6 +96,11 @@ p>img {
     font-weight:500;
 }
 
+.ch {
+    color:#c0c0c0;
+    font-weight:500;
+}
+
 .top_tabbarboxs{
     width: 100%;
     top:0;
@@ -160,6 +165,39 @@ p>img {
     border-top-color: #c0c0c0;*/
 }
 
+.Tip {
+    background: white;
+    padding-left: 2em;
+    padding-right: 2em;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    margin: 2em;
+    margin-bottom: 4em;
+    border-radius: .8em;
+}
+
+.TipHead {
+    background: white;
+    font-family: "Heiti SC";
+    font-size: 3.5em;
+    font-weight: 600;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 0.2em;
+    margin-bottom: 0px;
+    color: #25354A;
+}
+
+.TipBody {
+    background: white;
+/*display: none;*/
+    margin-top: 0px;
+    color: #25354A;
+/*border-top-style: solid;
+    border-top-width: 3px;
+    border-top-color: #c0c0c0;*/
+}
+
 .bottom_audio {
     width: 100%;
     bottom:0;
@@ -190,7 +228,7 @@ p>img {
     display: table-cell;
     vertical-align: top;
     padding-right: 10px;
-    padding-top: 2.5rem
+    padding-top: 3rem
 }
 
 .table_cell_right {
