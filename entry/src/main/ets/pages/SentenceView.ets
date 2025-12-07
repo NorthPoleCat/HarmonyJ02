@@ -46,7 +46,7 @@ struct SentenceView {
           if (typeof item === 'string') {
             Text(item)
               .padding({ left: 16, right: 16, bottom: 16})
-          } else if (item instanceof InvolvedGrammarModel) {
+          } else {
             Text(item.grammarName)
               .padding({ left: 16, right: 16, bottom: 16})
               .fontColor(Color.Blue)
@@ -78,5 +78,4 @@ struct SentenceView {
     }
     .alignItems(HorizontalAlign.Start)
   }
-
 }
