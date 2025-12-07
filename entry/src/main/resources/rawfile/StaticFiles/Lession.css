@@ -1,3 +1,7 @@
+:root {
+    color-scheme: light dark;
+}
+
 html {
     font-size: 16px;
 }
@@ -234,4 +238,36 @@ p>img {
 .table_cell_right {
     display: table-cell;
     vertical-align: top;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    p {
+        color: #ffffff !important;
+    }
+
+    .top_tabbarboxs {
+        background-color: #000000 !important;
+    }
+
+    .bottom_audio {
+        background-color: #1A1D1E !important;
+    }
+
+    .Tip {
+        background-color: #000000 !important;
+    }
+
+    .TipHead {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+
+    .TipBody {
+        background-color: #000000 !important;
+    }
 }
