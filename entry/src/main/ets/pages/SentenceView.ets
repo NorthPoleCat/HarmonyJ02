@@ -49,9 +49,12 @@ struct SentenceView {
           } else {
             Text(item.grammarName)
               .padding({ left: 16, right: 16, bottom: 16})
-              .fontColor(Color.Blue)
+              .fontColor($r('app.color.J01_theme'))
               .onClick(() => {
-
+                router.pushUrl({
+                  url: 'pages/WebViewPage',
+                  params: { url: 'tips.html', tipNum: item.grammarNum }
+                })
               })
           }
         })
@@ -65,7 +68,7 @@ struct SentenceView {
         ForEach(this.senModel.involvedGrammar, (item: InvolvedGrammarModel) => {       // 组件生成函数
           Text(item.grammarName)
             .padding({ left: 16, right: 16, bottom: 8})
-            .fontColor(Color.Blue)
+            .fontColor($r('app.color.J01_theme'))
             .onClick(()=> {
               router.pushUrl({
                 url: 'pages/WebViewPage',

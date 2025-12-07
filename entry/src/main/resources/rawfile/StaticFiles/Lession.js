@@ -116,6 +116,13 @@ function selectTipsExtension(e) {
     }, 100);
 }
 
+function displayTipsExtension(tip, lesson) {
+    document.body.style.backgroundColor = '#ececec';
+    alert(tip)
+    var target = document.getElementsByName(tip)[0];
+    target.style.display = 'block';
+}
+
 function foldTip(e) {
     // var body = e.lastElementChild;
 

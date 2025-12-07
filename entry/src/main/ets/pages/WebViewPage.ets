@@ -8,6 +8,7 @@ import { ConfigurationConstant } from '@kit.AbilityKit'
 interface WebViewParams {
   url?: string
   title?: string
+  tipNum?: string
 }
 
 @Entry
@@ -17,12 +18,16 @@ struct WebViewPage {
   @State url: string = ''
   private jsBridage: JSBridgeClass = new JSBridgeClass(this.controller)
   @State title: string = ''
+  @State tipNum: string = ''
 
   aboutToAppear() {
     const params = router.getParams() as WebViewParams
     if (params?.url) {
       this.url = params.url // ✅ 带类型检查的赋值
       this.title = params.title ?? ''
+
+      let parts: string[] = (params.tipNum ?? '').split(':')  // 分割字符串
+      this.tipNum = parts.length > 0 ? parts[parts.length - 1] : ''
     }
   }
 
@@ -80,6 +85,10 @@ struct WebViewPage {
       })
         .onPageEnd(() => {
           this.injectDarkModeCSS()
+          if (this.tipNum.length > 0 && this.url.toString().includes('tips.html')) {
+            let result = `displayTipsExtension('${this.tipNum}')`
+            this.controller.runJavaScript(result)
+          }
         })
         .javaScriptProxy({
           object: this.jsBridage,
@@ -99,7 +108,7 @@ struct WebViewPage {
     if (context.config.colorMode == ConfigurationConstant.ColorMode.COLOR_MODE_DARK) {
       const jsCode = `
         var style = document.createElement('style');
-        style.innerHTML = 'body { background-color: #000000 !important; color: #ffffff !important; } p { color: #ffffff !important; } .top_tabbarboxs { background-color: #000000 !important; } .bottom_audio { background-color: #1A1D1E !important; }';
+        style.innerHTML = 'body { background-color: #000000 !important; color: #ffffff !important; } p { color: #ffffff !important; } .top_tabbarboxs { background-color: #000000 !important; } .bottom_audio { background-color: #1A1D1E !important; } .Tip { background: #3a3a3c; } .TipHead { background: #3a3a3c; color: white; } .TipBody { background: #3a3a3c; color: white; }';
         document.head.appendChild(style);
       `
       // 正确的方法
